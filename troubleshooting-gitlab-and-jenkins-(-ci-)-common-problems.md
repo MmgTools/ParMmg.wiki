@@ -12,7 +12,7 @@ If jenkins can not access the repository, please make sure to check:
 
 *  the ssh public key of the jenkins VMs (virtual machines) are correct and enabled on the repository's settings.
 *  On Jenkins, under the project's configure section, go to source code management and make sure the repository URL is correct and matches the path as found on gitlab. No credentials are required.
-*  In the past, it has happened that an executor is offline even though it was not explicitly turned off. Manually starting it usually solves the problem. If this does not work, perhaps the VM has to be restarted using [this web page](https://ci.inria.fr/project/parmmg/slaves) or the [cloudstack interface](https://sesi-cloud-ctl1.inria.fr/client/)
+*  In the past, it has happened that an executor is offline even though it was not explicitly turned off. Manually starting it usually solves the problem. If this does not work, perhaps the VM has to be restarted using [this web page](https://ci.inria.fr/project/parmmg/slaves) or the [cloudstack interface](https://sesi-cloud-ctl1.inria.fr/client/).
 
 
 [Home](Home)
