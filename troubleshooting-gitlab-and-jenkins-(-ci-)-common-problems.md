@@ -12,7 +12,7 @@ In the past the following points have been the causes of problems, so if jenkins
  
 *  [ Go to Jenkins-> configuration]( https://ci.inria.fr/parmmg/configure) in the Gitlab subsection a Gitlab API token credential should be available and chosen. The "test connection" button should succeed.
 *  [ In Jenkins-> Configure Global Security](https://ci.inria.fr/parmmg/configureSecurity/) in the authorization Matrix-based security, "anonymous" should have "overall read" and "job read" access.
-*  the ssh public key of the jenkins VMs (virtual machines) is correct and enabled on the [repository's settings->deploy keys](https://gitlab.inria.fr/ParMmg/ParMmg/settings/repository). The .ssh/id_rsa.pub files of all the VMs should be available here,
+*  The ssh public key of the jenkins VMs (virtual machines) is correct and enabled on the [repository's settings->deploy keys](https://gitlab.inria.fr/ParMmg/ParMmg/settings/repository). The .ssh/id_rsa.pub files of all the VMs should be available here,
 *  On Jenkins, under the [project's configure section](https://ci.inria.fr/parmmg/job/Parmmg%20Test%20builds%20and%20runs/configure), go to source code management and make sure the repository URL is correct and matches the path as found on gitlab. No credentials are required.
 *  In the past, it has happened that an executor is offline even though it was not explicitly turned off. Manually starting it usually solves the problem. If this does not work, perhaps the VM has to be restarted using [this web page](https://ci.inria.fr/project/parmmg/slaves) or the [cloudstack interface](https://sesi-cloud-ctl1.inria.fr/client/).
 
