@@ -34,7 +34,7 @@ The other available options are related to the mesh adaptation and inspired from
  * surface modifications;
  * distributed input mesh;
  * solution interpolation;
- * ParMetis loadbalancing;
+ * ParMetis group redistribution;
  * metis int64 compilation;
 
 Beside, ParMmg is still very slow. Profiling and improvement will begin and is the priority of the next months.
@@ -50,4 +50,4 @@ The list give the order of priority of the postponed developments (first listed,
  * [ ]  Solution interpolation;
  * [ ]  Surface modifications;
  * [ ]  Level-set discretization;
- * [ ]  ParMetis loadbalancing;
+ * [ ]  ParMetis group redistribution;
