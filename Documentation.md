@@ -45,6 +45,7 @@ Beside, ParMmg is still very slow. Profiling and improvement will begin and is t
  * [ ]  Profiling and performance improvement [very high proprity];
  * [ ]  API for distributed input in library mode [very high priority];
  * [ ]  Contiguous metis partitions [very high priority];
+ * [ ]  Map of processors interaction to enhance the loadbalancing [medium priority];
  * [ ]  Scotch renumbering [medium priority];
  * [ ]  metis int64 compilation [slow priority]
  * [ ]  Parallel output/input for the application [very slow priority];
