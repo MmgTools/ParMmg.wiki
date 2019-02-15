@@ -12,7 +12,7 @@ To see the available parameters of ParMmg, use the `parmmg_O3 -h` command.
 To print the default parameters, type `parmmg_O3 -val`.
 
 ## Verbosity level
-Users can tune verbosity levels between -1 (totally mute library) and 5 (high verbosity level) using the `-v [*n*]` argument (*n* being the wanted level of verbosity).
+Users can tune verbosity levels between -1 (totally mute library) and 5 (high verbosity level) using the `-v [n]` argument (*n* being the wanted level of verbosity).
 
 ## Number of iterations of mesh adaptation
 For now, as ParMmg is very slow (optimization is in progress), the default number of iterations is set to 3. User can tune this number using the `-niter [n]` argument.
@@ -20,19 +20,34 @@ For now, as ParMmg is very slow (optimization is in progress), the default numbe
 ## Number of elements per mesh [advanced use]
 ParMmg may remesh sequentially multiple meshes per processor. The size of the mesh (thus, the number of meshes per proc) can be tune using the `-mesh-size [n]` option.
 
-For now it is strongly advised to not modified the default behaviour
+For now it is strongly advised to not modified the default behaviour.
 
-## Ratio between the number of meshes on 1 proc 
+## Ratio between the number of meshes on 1 proc and the number of metis super-nodes [advanced use]
+During the loadbalancing step, each mesh is subdivied into 100 sub-meshes. This sub-meshes are used as super-nodes for metis (1 sub-mesh = 1 metis node). The ratio between the number of meshes and the number of super-nodes can be tuned using the "-metis-ratio [n]" option.
+
+For now it is strongly advised to not modified the default behaviour.
+
+## Others
+The other available options are related to the mesh adaptation and inspired from the Mmg option. Documentation is available [here](https://www.mmgtools.org/mmg-remesher-try-mmg/mmg-remesher-options)(be careful, only a part of the Mmg option is usable).
 
 # Non available options
  * surface modifications;
  * distributed input mesh;
  * solution interpolation;
+ * ParMetis loadbalancing;
+ * metis int64 compilation;
 
 Beside, ParMmg is still very slow. Profiling and improvement will begin and is the priority of the next months.
 
 ## Work in progress
- * Profiling and performance improvement [very high proprity]
- * API for distributed input in library mode [very high priority]
+ * Profiling and performance improvement [very high proprity];
+ * API for distributed input in library mode [very high priority];
+ * metis int64 compilation [slow priority]
+ * Parallel output/input for the application [very slow priority];
 
 ## Postponed
+The list give the order of priority of the postponed developments (first listed, first developped):
+ * Solution interpolation;
+ * Surface modifications;
+ * Level-set discretization;
+ * ParMetis loadbalancing;
