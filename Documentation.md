@@ -36,12 +36,16 @@ The other available options are related to the mesh adaptation and inspired from
  * solution interpolation;
  * ParMetis group redistribution;
  * metis int64 compilation;
+ * contiguous metis partitions;
+ * Scotch renumbering;
 
 Beside, ParMmg is still very slow. Profiling and improvement will begin and is the priority of the next months.
 
 ## Work in progress
  * [ ]  Profiling and performance improvement [very high proprity];
  * [ ]  API for distributed input in library mode [very high priority];
+ * [ ]  Contiguous metis partitions [very high priority];
+ * [ ]  Scotch renumbering [medium priority];
  * [ ]  metis int64 compilation [slow priority]
  * [ ]  Parallel output/input for the application [very slow priority];
 
