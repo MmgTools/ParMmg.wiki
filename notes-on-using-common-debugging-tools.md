@@ -93,4 +93,13 @@ Google's address sanitizer tool can be enabled with certain version of the clang
 
 in the compiler and linker flags. More compile time and run time options can be found on the tool's [AddressSanitizerFlags wiki page](https://github.com/google/sanitizers/wiki/AddressSanitizerFlags)
 
+# Arm DDT
+To remotely launch a session of Arm DDT:
+* Open the Arm Forge remote client on your local machine.
+* Launch the application on your remote machine with:
+```
+$parent_folder_of_your_arm_installation/arm/forge/bin/ddt --connect mpirun $your_program $your_program_arguments
+```
+Always check that you are running the same version of remote client (on the local machine) and remote installation.
+
 # [Home](Home)
