@@ -120,6 +120,12 @@ if [ -e "${PROD_DIR}/pkg_bin/compilervars_arch.sh" ]; then
     . "${PROD_DIR}/pkg_bin/compilervars_arch.sh" ${INTEL_TARGET_ARCH} ${INTEL_TARGET_PLATFORM}
 fi
 ```
-* Source the two scripts compilervars.sh and amplxe-vars.sh
+* Load the Intel compiler (there is no need to actually compile ParMmg with it!) and source the two scripts compilervars.sh and amplxe-vars.sh before launching ParMmg with the following command (compiler version, architecture, and paths may change):
+```
+module load compiler/gcc/9.1.0
+module load compiler/intel/64/2019_update4
+source ~/compilervars.sh intel64
+source ~/amplxe-vars.sh
+mpirun amplxe-cl -collect hpc-performance -trace-mpi -r ./vtune_results $your_parmmg $your_parmmg_arguments
 
 # [Home](Home)
