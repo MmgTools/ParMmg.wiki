@@ -102,4 +102,24 @@ $parent_folder_of_your_arm_installation/arm/forge/bin/ddt --connect mpirun $your
 ```
 Always check that you are running the same version of remote client (on the local machine) and remote installation.
 
+# Intel VTune
+* Make a copy of the shell scripts compilervars.sh and amplxe-vars.sh (available under $intel_installation_path/compilers_and_libraries/linux/bin/ and $intel_installation_path/vtune_amplifier/, respectively - Look for your Intel installation with module show).
+* Modify compilervars.sh in order to avoid setting Intel MPI environment variables. Look for lines containing "mpivars.sh" and comment them, as follows:
+```
+if [ -e "${PROD_DIR}/ippcp/bin/ippcpvars.sh" ]; then
+    . "${PROD_DIR}/ippcp/bin/ippcpvars.sh" ${INTEL_TARGET_ARCH} ${INTEL_TARGET_PLATFORM}
+fi
+
+#if [ -e "${PROD_DIR}/mpi/intel64/bin/mpivars.sh" ]; then
+#    if [ "${INTEL_TARGET_ARCH}" = "intel64" -o "${COMPILERVARS_ARCHITECTURE}" = "intel64" ]; then
+#        . "${PROD_DIR}/mpi/intel64/bin/mpivars.sh"
+#    fi
+#fi
+
+if [ -e "${PROD_DIR}/pkg_bin/compilervars_arch.sh" ]; then
+    . "${PROD_DIR}/pkg_bin/compilervars_arch.sh" ${INTEL_TARGET_ARCH} ${INTEL_TARGET_PLATFORM}
+fi
+```
+* Source the two scripts compilervars.sh and amplxe-vars.sh
+
 # [Home](Home)
