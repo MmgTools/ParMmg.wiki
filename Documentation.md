@@ -20,10 +20,11 @@ For now, as ParMmg is very slow (optimization is in progress), the default numbe
 ## Number of elements per mesh **[advanced use]**
 ParMmg may remesh sequentially multiple meshes per processor. The size of the mesh (thus, the number of meshes per proc) can be tune using the `-mesh-size [n]` option.
 
-For now it is strongly advised to not modify the default behaviour.
+## Number of layers for interface displacement during mesh repartitioning **[advanced use]**
+After remeshing, the mesh is repartitioned in parallel by moving the old parallel node interfaces. The distance traveled on mesh edges can be tuned using the `-nlayers [n]` option.
 
-## Ratio between the number of meshes on 1 proc and the number of metis super-nodes **[advanced use]**
-During the loadbalancing step, each mesh is subdivied into 100 sub-meshes. This sub-meshes are used as super-nodes for metis (1 sub-mesh = 1 metis node). The ratio between the number of meshes and the number of super-nodes can be tuned using the `-metis-ratio [n]` option.
+<> ## Ratio between the number of meshes on 1 proc and the number of metis super-nodes **[advanced use]**
+<> During the loadbalancing step, each mesh is subdivied into 100 sub-meshes. This sub-meshes are used as super-nodes <> for metis (1 sub-mesh = 1 metis node). The ratio between the number of meshes and the number of super-nodes can be <> tuned using the `-metis-ratio [n]` option.
 
 For now it is strongly advised to not modified the default behaviour.
 
