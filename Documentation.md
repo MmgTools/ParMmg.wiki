@@ -14,6 +14,9 @@ To print the default parameters, type `parmmg_O3 -val`.
 ## Verbosity level
 Users can tune verbosity levels between -1 (totally mute library) and 5 (high verbosity level) using the `-v [n]` argument (*n* being the wanted level of verbosity).
 
+## Memory
+Users can tune the amount of memory used by each process (in MB) using the `-m [n]` argument. By default, 50% of the available memory is used.
+
 ## Number of iterations of mesh adaptation
 For now, as ParMmg is very slow (optimization is in progress), the default number of iterations is set to 3. User can tune this number using the `-niter [n]` argument.
 
@@ -23,8 +26,11 @@ ParMmg may remesh sequentially multiple meshes per processor. The size of the me
 ## Number of layers for interface displacement during mesh repartitioning **[advanced use]**
 After remeshing, the mesh is repartitioned in parallel by moving the old parallel node interfaces. The distance traveled on mesh edges can be tuned using the `-nlayers [n]` option.
 
-[//]: # ## Ratio between the number of meshes on 1 proc and the number of metis super-nodes **[advanced use]**
-[//]: # During the loadbalancing step, each mesh is subdivied into 100 sub-meshes. This sub-meshes are used as super-nodes for metis (1 sub-mesh = 1 metis node). The ratio between the number of meshes and the number of super-nodes can be tuned using the `-metis-ratio [n]` option.
+## Allowed imbalance between current and desired group size **[advanced use]**
+If the new groups become too big after interface displacement, Metis can be called to split them. The `-groups-ratio [val]` option sets the allowed ratio between the current and desired group size.
+
+## Ratio between the number of meshes on 1 proc and the number of metis super-nodes **[advanced use]**)
+During the loadbalancing step, each mesh is subdivied into 100 sub-meshes. This sub-meshes are used as super-nodes for metis (1 sub-mesh = 1 metis node). The ratio between the number of meshes and the number of super-nodes can be tuned using the `-metis-ratio [n]` option.
 
 For now it is strongly advised to not modified the default behaviour.
 
