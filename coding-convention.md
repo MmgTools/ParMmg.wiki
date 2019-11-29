@@ -1,21 +1,11 @@
 # [Home](Home)
 # File indentation and white spaces
-   * No tabs: Use spaces instead of tabs
-   * One tab = 2 spaces
-   * Remove trailing whitespaces from lines
-   * Line length is limited to 80 characters
+   * No tabs: Use spaces instead of tabs;
+   * 2 spaces indentation;
+   * Remove trailing whitespaces from lines;
+   * Line length is limited to 80 characters.
 
 # Coding style
-  * Declare all your variables at the beginning of the function
-```C
-    void foo(void)
-    {
-      int a;
-      float b;
-      bar (a, b);
-    }
-```
-
   * Add the **PMMG_** prefix to all functions, macros and global variables
 ```C
 void PMMG_init(void);
@@ -30,28 +20,6 @@ grpsplit_pmmg.c
 ```
 PMMG_pGrp is a PMMG_Grp*
 ```
-
-  * Opening braces should be placed in the same line except for function body definition. Single line statements should not be enclosed in braces. If at least one part of a block requires the use of braces, then braces should be used in all other parts as well
-```C
-    void func ( int i )
-    {
-      int j;
-      for ( j = 0; j < 10; ++j)
-        if ( i > 0 )
-          a += i;
-        else
-          a -= i;
-      for ( j = 0; j < 10; ++j) {
-        if (i == 10) {
-          a += i;
-        } else if ( i == 5 ) {
-          a += i;
-          a *= 2;
-        }
-      }
-    }
-```
-
 
 # Minimal documentation
 ## Internal function
@@ -94,4 +62,4 @@ The fortran header file is automatically generated from a C/Perl script and the 
  */
 int PMMG_myFunction( PMMG_pParMesh parmesh,double param1, int param2 ) {...}
  ```
-# [Home](Home)
+# [Home](https://github.com/MmgTools/ParMmg/wiki)
