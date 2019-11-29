@@ -1,4 +1,4 @@
-# [Home](Home)
+## [Home](https://github.com/MmgTools/ParMmg/wiki)
 # ParMmg Data Structures and how to perform a communication
 
 ## Data structures
@@ -164,21 +164,19 @@ Note that the boundary nodes are sorted in respect to the mirror communicator on
 ## Communication example
 As an example of how these structures can be used, we will explain here how to perform a global reduction operation and find the minimum of the values at mesh nodes that are shared between groups.
 
-1. **parmesh->int_node_comm->doublevalue** the double array that is used as the buffer has to be allocated for every parmesh instance (ie on each processor) to be of size **parmesh->int_node_comm->nitem_int_node_nitem**.
-2. **parmesh->int_node_comm->doublevalue** is initialized to **FLT_MAX**.
-3. On each group (*i* loop), we browse the **node2int_node_comm_index1** array (*k* loop) and we store  in **int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]]** the minimum between its previous value and the density value at node **listgrp[i]->node2int_node_comm_index1[k]]**:
-
-  int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]] =  MIN(int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]],  listgrp[i]->sol->m[listgrp[i]->node2int_node_comm_index1[k]]);
-
+  1. **parmesh->int_node_comm->doublevalue** the double array that is used as the buffer has to be allocated for every parmesh instance (ie on each processor) to be of size **parmesh->int_node_comm->nitem_int_node_nitem**.
+  2. **parmesh->int_node_comm->doublevalue** is initialized to **FLT_MAX**.
+  3. On each group (*i* loop), we browse the **node2int_node_comm_index1** array (*k* loop) and we store  in **int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]]** the minimum between its previous value and the density value at node **listgrp[i]->node2int_node_comm_index1[k]]**:
+     * `int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]] =  MIN(int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]],  listgrp[i]->sol->m[listgrp[i]->node2int_node_comm_index1[k]]);`
 At the end of this loop, the minimum is computed for a node shared between multiple groups on an unique processor.
-4. We browse the external communicators (*i* loop):
-    * We allocate an array of size **ext_node_comm[i]->nitem** (**rtosend** array of the external communicator). It will be use to share data from 1 processor to another one;
-    * We fill this array: **rtosend[k] = int_node_comm->doublevalues[ext_node_comm[i]->int_comm_index[k]]**;
-    * We send this array to the proc **ext_node_comm[i]->color_out**;
-    * We recieve the corresponding array from the proc **color_out** in the array **rtorecv**;
-    * We travel through **ext_node_comm[i]->int_comm_index** (*k* loop) and compute:
-      ` int_node_comm->doublevalues[ext_node_comm[i]->int_comm_index[k]] = MIN(int_node_comm->doublevalues[ext_node_comm[i]->int_comm_index[k]] , rtosend[k]);`
-5. We browse the internal communicator to update the values at group nodes (*k* loop):
+  4. We browse the external communicators (*i* loop):
+     * We allocate an array of size **ext_node_comm[i]->nitem** (**rtosend** array of the external communicator). It will be use to share data from 1 processor to another one;
+     * We fill this array: **rtosend[k] = int_node_comm->doublevalues[ext_node_comm[i]->int_comm_index[k]]**;
+     * We send this array to the proc **ext_node_comm[i]->color_out**;
+     * We recieve the corresponding array from the proc **color_out** in the array **rtorecv**;
+     * We travel through **ext_node_comm[i]->int_comm_index** (*k* loop) and compute:
+       ` int_node_comm->doublevalues[ext_node_comm[i]->int_comm_index[k]] =   MIN(int_node_comm->doublevalues[ext_node_comm[i]->int_comm_index[k]] , rtosend[k]);`
+  5. We browse the internal communicator to update the values at group nodes (*k* loop):
    `listgrp[i]->sol->m[listgrp[i]->node2int_node_comm_index1[k]] = int_node_comm->doublevalues[listgrp[i]->node2int_node_comm_index2[k]]` 
 
-# [Home](Home)
+## [Home](https://github.com/MmgTools/ParMmg/wiki)
