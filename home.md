@@ -1,9 +1,9 @@
 # ParMMG wiki page
 
 ## User Guide
-### [Documentation](https://gitlab.inria.fr/ParMmg/ParMmg/wikis/Documentation)
+### [Documentation](https://github.com/MmgTools/ParMmg/wikis/Documentation)
 ### Tutorials
-* [ParMmg application (available for centralized mesh only)](https://gitlab.inria.fr/ParMmg/ParMmg/wikis/Parmmg-application)
-* [ParMmg centralized library](https://gitlab.inria.fr/ParMmg/ParMmg/wikis/Parmmg-centralized-library)
+* [ParMmg application](https://github.com/MmgTools/ParMmg/wikis/Parmmg-application)
+* [ParMmg centralized library](https://github.com/MmgTools/ParMmg/wikis/Parmmg-centralized-library)
 
-## [Developer Guide](https://gitlab.inria.fr/ParMmg/ParMmg/wikis/Developer-Guide)
+## [Developer Guide](https://github.com/MmgTools/ParMmg/wikis/Developer-Guide)
