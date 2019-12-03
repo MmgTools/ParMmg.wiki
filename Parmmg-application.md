@@ -6,4 +6,8 @@ The parallel remeshing environment is customized by a set of ParMmg-specific opt
 * **-mesh-size** controls the size (in elements) of the mesh parts to be sequentially remeshed on each process (not needed in this small example).
 * **-m** controls the maximum amount of memory (in MB) which can be used by each process (by default, only 50% of the available memory is used).
 
+More help can be found with by running:
+
+`parmmg_O3 -h`
+
 A tutorial on the usage of the **ParMmg** application to adapt the mesh to an isotropic solution can be found [here](https://www.mmgtools.org/mmg-remesher-try-mmg/mmg-remesher-tutorials/parmmg/parmmg-isotropic-adaptation-to-a-solution).
