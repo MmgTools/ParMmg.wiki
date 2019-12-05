@@ -13,4 +13,5 @@
 * [Parmmg data structures](https://github.com/MmgTools/ParMmg/wiki/Parmmg-data-structures)
 * [Coding conventions](https://github.com/MmgTools/ParMmg/wiki/Coding-conventions)
 * [Memory management](https://github.com/MmgTools/ParMmg/wiki/Memory-management)
+* [Running the tests](https://github.com/MmgTools/ParMmg/wiki/Running-the-tests)
 * [Notes on using common debugging tools](https://github.com/MmgTools/ParMmg/wiki/Notes-on-using-common-debugging-tools)
