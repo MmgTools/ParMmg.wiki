@@ -10,6 +10,7 @@
 
 ## [Developer Guide](https://github.com/MmgTools/ParMmg/wiki/Developer-Guide)
 * [Outline of the algorithm](https://github.com/MmgTools/ParMmg/wiki/Outline-of-the-algorithm)
+* [Parmmg data structures](https://github.com/MmgTools/ParMmg/wiki/Parmmg-data-structures)
 * [Coding conventions](https://github.com/MmgTools/ParMmg/wiki/Coding-conventions)
 * [Memory management](https://github.com/MmgTools/ParMmg/wiki/Memory-management)
 * [Notes on using common debugging tools](https://github.com/MmgTools/ParMmg/wiki/Notes-on-using-common-debugging-tools)
