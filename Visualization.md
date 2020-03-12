@@ -1,4 +1,4 @@
-Parmmg supports mesh file input/output in the Medit mesh format.
+Parmmg supports mesh file input/output in the _sequential_ Medit mesh format.
 
 These files can be visualized using the open source Medit mesh visualization software available at the [git repository from ISCD](https://github.com/ISCDtoolbox/Medit).
 
