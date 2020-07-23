@@ -1,0 +1,48 @@
+% Picture borders
+%\useasboundingbox (-0.9*\llength, -0.6*\llength) rectangle (0.7*\llength, 0.4*\llength);
+
+\pgfmathsetmacro{\mywidth}{0.5pt};
+\pgfmathsetmacro{\myopacity}{0.2};
+
+\newcommand{\tetrahedron}[6]{%
+  \draw[-,line width=\mywidth,fill=gray,fill opacity=\myopacity] ([xshift=#5,yshift=#6]#1)--([xshift=#5,yshift=#6]#2)--([xshift=#5,yshift=#6]#3)--cycle;
+  \draw[-,line width=\mywidth,fill=gray,fill opacity=\myopacity] ([xshift=#5,yshift=#6]#2)--([xshift=#5,yshift=#6]#3)--([xshift=#5,yshift=#6]#4)--cycle;
+  \draw[-,line width=\mywidth,fill=gray,fill opacity=\myopacity] ([xshift=#5,yshift=#6]#3)--([xshift=#5,yshift=#6]#4)--([xshift=#5,yshift=#6]#1)--cycle;
+  \draw[-,line width=\mywidth,fill=gray,fill opacity=\myopacity] ([xshift=#5,yshift=#6]#4)--([xshift=#5,yshift=#6]#1)--([xshift=#5,yshift=#6]#2)--cycle;
+}
+
+
+\coordinate  (1) at (0.0, 0.0, 0.0);
+\coordinate  (2) at (0.5, 0.0, 0.0);
+\coordinate  (3) at (0.5, 0.0, 1.0);
+\coordinate  (4) at (0.0, 0.0, 1.0);
+\coordinate  (5) at (0.0, 1.0, 0.0);
+\coordinate  (6) at (0.5, 1.0, 0.0);
+\coordinate  (7) at (0.5, 1.0, 1.0);
+\coordinate  (8) at (0.0, 1.0, 1.0);
+\coordinate  (9) at (1.0, 0.0, 0.0);
+\coordinate (10) at (1.0, 1.0, 0.0);
+\coordinate (11) at (1.0, 0.0, 1.0);
+\coordinate (12) at (1.0, 1.0, 1.0);
+
+\tetrahedron{12}{ 9} { 7} {10} {0}{0}; % 11
+\tetrahedron{6} { 9} {10} { 7} {0}{0}; % 9
+\tetrahedron{7} {11} { 9} {12} {0}{0}; % 8
+\tetrahedron{9} { 3} {11} { 7} {0}{0}; % 12
+\tetrahedron{6} { 7} { 2} { 9} {0}{0}; % 10
+\tetrahedron{9} { 2} { 3} { 7} {0}{0}; % 7
+\tetrahedron{7} { 2} { 8} { 6} {0}{0}; % 5
+\tetrahedron{8} { 3} { 2} { 7} {0}{0}; % 2
+\tetrahedron{2} { 4} { 3} { 8} {0}{0}; % 6
+\tetrahedron{5} { 2} { 6} { 8} {0}{0}; % 3
+\tetrahedron{5} { 8} { 1} { 2} {0}{0}; % 4
+\tetrahedron{1} { 4} { 2} { 8} {0}{0}; % 1
+
+
+
+% Colors
+\colorlet{ColorStart}{NavyBlue};
+\colorlet{ColorNo}{BrickRed};
+\colorlet{ColorOk}{ForestGreen};
+\colorlet{ColorFillNo}{magenta!30};
+\colorlet{ColorFillOk}{green!30};
