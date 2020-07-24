@@ -20,9 +20,9 @@
   \pgfmathsetmacro{\myxshift}{25*\llength};
   \pgfmathsetmacro{\myyshift}{10*\llength};
   \pgfmathsetmacro{\myxshiftU}{12.5*\llength};
-  \pgfmathsetmacro{\myyshiftU}{10*\llength};
+  \pgfmathsetmacro{\myyshiftU}{15*\llength};
   \pgfmathsetmacro{\myxshiftD}{50*\llength};
-  \pgfmathsetmacro{\myyshiftD}{20*\llength};
+  \pgfmathsetmacro{\myyshiftD}{25*\llength};
   \pgfmathsetmacro{\myxshiftT}{37.5*\llength};
   \pgfmathsetmacro{\myyshiftT}{10*\llength};
 
@@ -41,37 +41,37 @@
   \tetrahedron{5} { 8} { 1} { 2} {\mywidth}{mycolor0}{\myopacity}{0}{0}; % 4
   \tetrahedron{1} { 4} { 2} { 8} {\mywidth}{mycolor0}{\myopacity}{0}{0}; % 1
 
-  \node at  (3)[label={$  3 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
-  \node at  (7)[label={$  7 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
-  \node at  (9)[label={$  9 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
-  \node at (10)[label={$ 10 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
-  \node at (11)[label={$ 11 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
-  \node at (12)[label={$ 12 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at  (3)[label={${\color{mycolor2}1}  (3) $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at  (7)[label={${\color{mycolor2}2}  (7) $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at  (9)[label={${\color{mycolor2}3}  (9) $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at (10)[label={${\color{mycolor2}4} (10) $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at (11)[label={${\color{mycolor2}5} (11) $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at (12)[label={${\color{mycolor2}6} (12) $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
 
-  \node at  (2)[label={$  2 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
-  \node at  (6)[label={$  6 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
-  \node at  (7)[label={$  7 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
-  \node at  (8)[label={$  8 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
-  \node at  (9)[label={$  9 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (2)[label={$ {\color{mycolor1}1}  (2) $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (6)[label={$ {\color{mycolor1}2}  (6) $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (7)[label={$ {\color{mycolor1}3}  (7) $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (8)[label={$ {\color{mycolor1}4}  (8) $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (9)[label={$ {\color{mycolor1}5}  (9) $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
   \begin{scope}[on background layer]
-  \node at (10)[label={$ 10 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at (10)[label={$ {\color{mycolor1}6} (10) $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
   \end{scope}
 
-  \node at  (2)[label={$  2 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
-  \node at  (3)[label={$  3 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
-  \node at  (4)[label={$  4 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
-  \node at  (7)[label={$  7 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
-  \node at  (8)[label={$  8 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
-  \node at  (9)[label={$  9 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (2)[label={$ {\color{mycolor3}1}  (2) $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (3)[label={$ {\color{mycolor3}2}  (3) $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (4)[label={$ {\color{mycolor3}3}  (4) $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (7)[label={$ {\color{mycolor3}4}  (7) $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (8)[label={$ {\color{mycolor3}5}  (8) $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (9)[label={$ {\color{mycolor3}6}  (9) $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
 
-  \node at  (1)[label={$  1 $},circle,fill,inner sep=2pt]{};
-  \node at  (2)[label={$  2 $},circle,fill,inner sep=2pt]{};
-  \node at  (4)[label={$  4 $},circle,fill,inner sep=2pt]{};
-  \node at  (5)[label={$  5 $},circle,fill,inner sep=2pt]{};
+  \node at  (1)[label={$ {\color{mycolor0}1}  (1) $},circle,fill,inner sep=2pt]{};
+  \node at  (2)[label={$ {\color{mycolor0}2}  (2) $},circle,fill,inner sep=2pt]{};
+  \node at  (4)[label={$ {\color{mycolor0}3}  (4) $},circle,fill,inner sep=2pt]{};
+  \node at  (5)[label={$ {\color{mycolor0}4}  (5) $},circle,fill,inner sep=2pt]{};
   \begin{scope}[on background layer]
-  \node at  (6)[label={$  6 $},circle,fill,inner sep=2pt]{};
+  \node at  (6)[label={$ {\color{mycolor0}5}  (6) $},circle,fill,inner sep=2pt]{};
   \end{scope}
-  \node at  (8)[label={$  8 $},circle,fill,inner sep=2pt]{};
+  \node at  (8)[label={$ {\color{mycolor0}6}  (8) $},circle,fill,inner sep=2pt]{};
 
 \end{tikzpicture}
 
