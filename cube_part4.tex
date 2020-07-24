@@ -1,0 +1,78 @@
+\documentclass{standalone}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz,tikz-3dplot}
+\usetikzlibrary{backgrounds}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\begin{document}
+
+\input{mesh_macros}
+\tdplotsetmaincoords{60}{-45}
+\begin{tikzpicture}[tdplot_main_coords,line join = round, line cap = round]
+  \pgfmathsetmacro{\llength}{6};
+  \pgfmathsetmacro{\mywidth}{0.2pt};
+  \pgfmathsetmacro{\myopacity}{0.1};
+  \colorlet{mycolor0}{Orange};
+  \colorlet{mycolor1}{NavyBlue};
+  \colorlet{mycolor2}{Green};
+  \colorlet{mycolor3}{Red};
+  \pgfmathsetmacro{\myxshift}{25*\llength};
+  \pgfmathsetmacro{\myyshift}{10*\llength};
+  \pgfmathsetmacro{\myxshiftU}{12.5*\llength};
+  \pgfmathsetmacro{\myyshiftU}{10*\llength};
+  \pgfmathsetmacro{\myxshiftD}{50*\llength};
+  \pgfmathsetmacro{\myyshiftD}{20*\llength};
+  \pgfmathsetmacro{\myxshiftT}{37.5*\llength};
+  \pgfmathsetmacro{\myyshiftT}{10*\llength};
+
+  \input{coords_cube}
+
+  \tetrahedron{12}{ 9} { 7} {10} {\mywidth}{mycolor2}{\myopacity}{\myxshiftD}{\myyshiftD}; % 11
+  \tetrahedron{7} {11} { 9} {12} {\mywidth}{mycolor2}{\myopacity}{\myxshiftD}{\myyshiftD}; % 8
+  \tetrahedron{9} { 3} {11} { 7} {\mywidth}{mycolor2}{\myopacity}{\myxshiftD}{\myyshiftD}; % 12
+  \tetrahedron{6} { 9} {10} { 7} {\mywidth}{mycolor1}{\myopacity}{\myxshiftU}{\myyshiftU}; % 9
+  \tetrahedron{6} { 7} { 2} { 9} {\mywidth}{mycolor1}{\myopacity}{\myxshiftU}{\myyshiftU}; % 10
+  \tetrahedron{7} { 2} { 8} { 6} {\mywidth}{mycolor1}{\myopacity}{\myxshiftU}{\myyshiftU}; % 5
+  \tetrahedron{9} { 2} { 3} { 7} {\mywidth}{mycolor3}{\myopacity}{\myxshiftT}{\myyshiftT}; % 7
+  \tetrahedron{8} { 3} { 2} { 7} {\mywidth}{mycolor3}{\myopacity}{\myxshiftT}{\myyshiftT}; % 2
+  \tetrahedron{2} { 4} { 3} { 8} {\mywidth}{mycolor3}{\myopacity}{\myxshiftT}{\myyshiftT}; % 6
+  \tetrahedron{5} { 2} { 6} { 8} {\mywidth}{mycolor0}{\myopacity}{0}{0}; % 3
+  \tetrahedron{5} { 8} { 1} { 2} {\mywidth}{mycolor0}{\myopacity}{0}{0}; % 4
+  \tetrahedron{1} { 4} { 2} { 8} {\mywidth}{mycolor0}{\myopacity}{0}{0}; % 1
+
+  \node at  (3)[label={$  3 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at  (7)[label={$  7 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at  (9)[label={$  9 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at (10)[label={$ 10 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at (11)[label={$ 11 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+  \node at (12)[label={$ 12 $},circle,fill,inner sep=2pt,xshift=\myxshiftD,yshift=\myyshiftD]{};
+
+  \node at  (2)[label={$  2 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (6)[label={$  6 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (7)[label={$  7 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (8)[label={$  8 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \node at  (9)[label={$  9 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \begin{scope}[on background layer]
+  \node at (10)[label={$ 10 $},circle,fill,inner sep=2pt,xshift=\myxshiftU,yshift=\myyshiftU]{};
+  \end{scope}
+
+  \node at  (2)[label={$  2 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (3)[label={$  3 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (4)[label={$  4 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (7)[label={$  7 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (8)[label={$  8 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+  \node at  (9)[label={$  9 $},circle,fill,inner sep=2pt,xshift=\myxshiftT,yshift=\myyshiftT]{};
+
+  \node at  (1)[label={$  1 $},circle,fill,inner sep=2pt]{};
+  \node at  (2)[label={$  2 $},circle,fill,inner sep=2pt]{};
+  \node at  (4)[label={$  4 $},circle,fill,inner sep=2pt]{};
+  \node at  (5)[label={$  5 $},circle,fill,inner sep=2pt]{};
+  \begin{scope}[on background layer]
+  \node at  (6)[label={$  6 $},circle,fill,inner sep=2pt]{};
+  \end{scope}
+  \node at  (8)[label={$  8 $},circle,fill,inner sep=2pt]{};
+
+\end{tikzpicture}
+
+\end{document}
