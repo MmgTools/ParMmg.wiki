@@ -1,0 +1,12 @@
+\newcommand{\tria}[8]{%
+  \draw[-,line width=#4,fill=#5,fill opacity=#6] ([xshift=#7,yshift=#8]#1)--([xshift=#7,yshift=#8]#2)--([xshift=#7,yshift=#8]#3)--cycle;
+}
+
+\newcommand{\tetrahedron}[9]{%
+  \tria{#1}{#2}{#3} {#5}{#6}{#7}{#7}{#9};
+  \tria{#2}{#3}{#4} {#5}{#6}{#7}{#7}{#9};
+  \tria{#3}{#4}{#1} {#5}{#6}{#7}{#7}{#9};
+  \tria{#4}{#1}{#2} {#5}{#6}{#7}{#7}{#9};
+}
+
+

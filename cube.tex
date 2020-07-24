@@ -1,20 +1,20 @@
 \documentclass{standalone}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{tikz,tikz-3dplot}
-\usetikzlibrary{patterns}
+\usetikzlibrary{backgrounds}
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{amssymb}
 \begin{document}
 
+\input{mesh_macros}
 \tdplotsetmaincoords{60}{-45}
 \begin{tikzpicture}[tdplot_main_coords,line join = round, line cap = round]
-  \pgfmathsetmacro{\llength}{4};
-%  %draw the main coordinate system axes
-%  \draw[thick,->] (-1,-1,-1) -- (-0.5,-1,-1) node[anchor=north east]{$x$};
-%  \draw[thick,->] (-1,-1,-1) -- (-1,-0.5,-1) node[anchor=north west]{$y$};
-%  \draw[thick,->] (-1,-1,-1) -- (-1,-1,-0.5) node[anchor=south]{$z$};
-  \input{coords_label};
+  \pgfmathsetmacro{\llength}{6};
+  \pgfmathsetmacro{\mywidth}{0.2pt};
+  \pgfmathsetmacro{\myopacity}{0.1};
+  \colorlet{mycolor}{gray};
+  \input{coords_cube}
 \end{tikzpicture}
 
 \end{document}

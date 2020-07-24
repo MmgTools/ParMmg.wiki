@@ -1,0 +1,42 @@
+\coordinate  (1) at (0.0*\llength, 0.0*\llength, 0.0*\llength);
+\coordinate  (2) at (0.5*\llength, 0.0*\llength, 0.0*\llength);
+\coordinate  (3) at (0.5*\llength, 0.0*\llength, 1.0*\llength);
+\coordinate  (4) at (0.0*\llength, 0.0*\llength, 1.0*\llength);
+\coordinate  (5) at (0.0*\llength, 1.0*\llength, 0.0*\llength);
+\coordinate  (6) at (0.5*\llength, 1.0*\llength, 0.0*\llength);
+\coordinate  (7) at (0.5*\llength, 1.0*\llength, 1.0*\llength);
+\coordinate  (8) at (0.0*\llength, 1.0*\llength, 1.0*\llength);
+\coordinate  (9) at (1.0*\llength, 0.0*\llength, 0.0*\llength);
+\coordinate (10) at (1.0*\llength, 1.0*\llength, 0.0*\llength);
+\coordinate (11) at (1.0*\llength, 0.0*\llength, 1.0*\llength);
+\coordinate (12) at (1.0*\llength, 1.0*\llength, 1.0*\llength);
+
+\tetrahedron{12}{ 9} { 7} {10} {\mywidth}{gray}{\myopacity}{0}{0}; % 11
+\tetrahedron{6} { 9} {10} { 7} {\mywidth}{gray}{\myopacity}{0}{0}; % 9
+\tetrahedron{7} {11} { 9} {12} {\mywidth}{gray}{\myopacity}{0}{0}; % 8
+\tetrahedron{9} { 3} {11} { 7} {\mywidth}{gray}{\myopacity}{0}{0}; % 12
+\tetrahedron{6} { 7} { 2} { 9} {\mywidth}{gray}{\myopacity}{0}{0}; % 10
+\tetrahedron{9} { 2} { 3} { 7} {\mywidth}{gray}{\myopacity}{0}{0}; % 7
+\tetrahedron{7} { 2} { 8} { 6} {\mywidth}{gray}{\myopacity}{0}{0}; % 5
+\tetrahedron{8} { 3} { 2} { 7} {\mywidth}{gray}{\myopacity}{0}{0}; % 2
+\tetrahedron{2} { 4} { 3} { 8} {\mywidth}{gray}{\myopacity}{0}{0}; % 6
+\tetrahedron{5} { 2} { 6} { 8} {\mywidth}{gray}{\myopacity}{0}{0}; % 3
+\tetrahedron{5} { 8} { 1} { 2} {\mywidth}{gray}{\myopacity}{0}{0}; % 4
+\tetrahedron{1} { 4} { 2} { 8} {\mywidth}{gray}{\myopacity}{0}{0}; % 1
+
+\node at  (1)[label={$  1 $},circle,fill,inner sep=2pt]{};
+\node at  (2)[label={$  2 $},circle,fill,inner sep=2pt]{};
+\node at  (3)[label={$  3 $},circle,fill,inner sep=2pt]{};
+\node at  (4)[label={$  4 $},circle,fill,inner sep=2pt]{};
+\node at  (7)[label={$  7 $},circle,fill,inner sep=2pt]{};
+\node at  (8)[label={$  8 $},circle,fill,inner sep=2pt]{};
+\node at  (9)[label={$  9 $},circle,fill,inner sep=2pt]{};
+\node at (11)[label={$ 11 $},circle,fill,inner sep=2pt]{};
+\node at (12)[label={$ 12 $},circle,fill,inner sep=2pt]{};
+\begin{scope}[on background layer]
+\node at  (5)[label={$  5 $},circle,fill,inner sep=2pt]{};
+\node at  (6)[label={$  6 $},circle,fill,inner sep=2pt]{};
+\node at (10)[label={$ 10 $},circle,fill,inner sep=2pt]{};
+\end{scope}
+
+
