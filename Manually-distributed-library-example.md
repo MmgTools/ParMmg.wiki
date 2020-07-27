@@ -1,3 +1,7 @@
+This examples shows how to setup and run the ParMmg library on a manually defined distributed mesh.
+
+First, a description of the test case and the partitioning is provided. The most important code blocks for the library coupling are then commented in detail.
+
 ## Description
 
 In this example we want to setup and run the ParMmg library on a mesh of the unit cube shown below.
@@ -20,8 +24,10 @@ The figure above shows the mesh partitioning on four processes. Many more triang
 
 ## Code snippets
 
+In this sections, only the essential code blocks of [**libexamples/adaptation_example0/parallel_IO/manual_IO/main.c**](https://github.com/MmgTools/ParMmg/tree/master/libexamples/adaptation_example0/parallel_IO/manual_IO/main.c) are detailed in order to explain the general methodology of the ParMmg library setup and call.
 
-In order to easily visualize the mesh partitions, we consider the fictitious case where the complete lists of nodes and elements is available to each process, which then selects its part in order to set the local mesh through the API.
+These are organized in five main steps which are detailed below and can be retrieved in the source file documentation.
+All the source file parts related to the definition of the mesh partitioning on each process are not detailed here, as the focus is on the library usage.
 
 ### Step I - Initialization
 
@@ -248,7 +254,52 @@ The actual library call in the distributed case is performed by the `PMMG_parmmg
 ```
 
 ### Step IV - Output parallel communicators
+
+At the end of the remeshing iterations, the entities on the parallel communicators will have changed do to parallel mesh redistribution. All node and face communicators entities can be recovered in arrays, in order for the user to be able to reconstruct its own parallel data structures:
+```C
+    int next_node_comm,next_face_comm,*nitem_node_comm,*nitem_face_comm;
+    int *color_node_out,*color_face_out;
+    int **out_tria_loc, **out_node_loc;
+
+    /* Get number of node interfaces */
+    ier = PMMG_Get_numberOfNodeCommunicators(parmesh,&next_node_comm);
+
+    /* Get outward proc rank and number of nodes on each interface */
+    color_node_out  = (int *) malloc(next_node_comm*sizeof(int));
+    nitem_node_comm = (int *) malloc(next_node_comm*sizeof(int));
+    for( icomm=0; icomm<next_node_comm; icomm++ )
+      ier = PMMG_Get_ithNodeCommunicatorSize(parmesh, icomm,
+                                             &color_node_out[icomm],
+                                             &nitem_node_comm[icomm]);
+
+    /* Get IDs of nodes on each interface */
+    out_node_loc = (int **) malloc(next_node_comm*sizeof(int *));
+    for( icomm=0; icomm<next_node_comm; icomm++ )
+      out_node_loc[icomm] = (int *) malloc(nitem_node_comm[icomm]*sizeof(int));
+    ier = PMMG_Get_NodeCommunicator_nodes(parmesh, out_node_loc);
+
+    /* Get number of face interfaces */
+    ier = PMMG_Get_numberOfFaceCommunicators(parmesh,&next_face_comm);
+
+    /* Get outward proc rank and number of faces on each interface */
+    color_face_out  = (int *) malloc(next_face_comm*sizeof(int));
+    nitem_face_comm = (int *) malloc(next_face_comm*sizeof(int));
+    for( icomm=0; icomm<next_face_comm; icomm++ )
+      ier = PMMG_Get_ithFaceCommunicatorSize(parmesh, icomm,
+                                             &color_face_out[icomm],
+                                             &nitem_face_comm[icomm]);
+
+    /* Get IDs of triangles on each interface */
+    out_tria_loc = (int **) malloc(next_face_comm*sizeof(int *));
+    for( icomm=0; icomm<next_face_comm; icomm++ )
+      out_tria_loc[icomm] = (int *) malloc(nitem_face_comm[icomm]*sizeof(int));
+    ier = PMMG_Get_FaceCommunicator_faces(parmesh, out_tria_loc);
+```
+
 ### Step V - Output mesh and finalization
+The output mesh can be recovered through `*_Get_*` functions analogous to the `*_Set_*` ones.
+
+At the end of the procedure, the ParMmg data structures can be freed:
 ```C
   PMMG_Free_all(PMMG_ARG_start,
                 PMMG_ARG_ppParMesh,&parmesh,
