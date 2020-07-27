@@ -14,7 +14,7 @@ In this example we want to setup and run the ParMmg library on a mesh of the uni
 
 The figure above shows the global mesh of the unit cube and the list of boundary triangles, with a label and the list of nodes for each triangle. This mesh is not stored on any of the parallel processes, but it is visualized here as a reference model.
 
-For a easier graphical interpretation of the library setup, a partitioning of this mesh is manually defined for the case of two and four processes.
+For an easier graphical interpretation of the library setup, a partitioning of this mesh is manually defined for the case of two and four processes.
 
 ![Cube partitioned 2](tikz/cube_part2.png)
 
@@ -29,7 +29,7 @@ The figure above shows the mesh partitioning on four processes. Many more triang
 In this sections, only the essential code blocks of [**libexamples/adaptation_example0/parallel_IO/manual_IO/main.c**](https://github.com/MmgTools/ParMmg/tree/master/libexamples/adaptation_example0/parallel_IO/manual_IO/main.c) are detailed in order to explain the general methodology of the ParMmg library setup and call.
 
 These are organized in five main steps which are detailed below and can be retrieved in the source file documentation.
-All the source file parts related to the definition of the mesh partitioning on each process are not detailed here, as the focus is on the library usage.
+All the source file parts related to the definition of the mesh coordinates and partitioning are not detailed here, as the focus is on the library usage.
 
 ### Step I - Initialization
 
@@ -37,7 +37,7 @@ The library usage starts with the inclusion of ParMmg datatypes and parameters:
 ```C
 #include "libparmmg.h"
 ```
-This file is normally present in the **include/parmmg** directory directly in the **build** directory or in your installation path (automatically copied from [here](https://github.com/MmgTools/ParMmg/tree/master/src/libparmmg.h) when building), and contains all the available library functions and parameters together with their documentation.
+This file (automatically copied from [here](https://github.com/MmgTools/ParMmg/tree/master/src/libparmmg.h) when building) is normally present in the **include/parmmg** folder within the **build** directory or in your installation path, and contains all the available library functions and parameters together with their documentation.
 
 A pointer to the ParMmg data structures needs then to be declared:
 ```C
@@ -56,20 +56,22 @@ The ParMmg data structures are initialized with:
 ```
 > :warning: This must be done *after* the initialization of the MPI library.
 
-These variadic arguments, included between the parameters `PMMG_ARG_start` and `PMMG_ARG_end`, tell the library that we want to initialize a `parmesh` structure to adapt using an input metrics, in three dimensions (the only supported possibility for now) using `MPI_COMM_WORLD` as MPI communicator.
+These variadic arguments, included between the parameters `PMMG_ARG_start` and `PMMG_ARG_end`, tell the library that we want to initialize a `parmesh` structure to perform adaptation using an input metrics, in three dimensions (the only supported case for now) using `MPI_COMM_WORLD` as MPI communicator.
 
 ### Step II - Input mesh and parallel communicators
 
-The local mesh on each process is basically set up as an indipendent, self-contained Mmg mesh. The input mesh setup is thus reminiscent of the API functions used by the **Mmg** library.
+The local mesh on each process is basically set up as an indipendent, self-contained **Mmg** mesh. The input mesh setup is thus reminiscent of the API functions used by the Mmg library.
 The notion of a parallel distributed mesh is provided by the additional definition of the *parallel communicators*, which are the set of mesh entities (triangular faces or nodes) that are shared between pairs of processes.
 
-First, the size of the mesh needs to be set:
+> :warning: Only *element-based* mesh partitioning is supported and no mesh overlapping is allowed, i.e. mesh elements are uniquely assigned to a process or another, and the only replicated mesh entities on more then one process are the element faces and nodes on a parallel interface.
+
+First, the size of the mesh local to each process needs to be set:
 ```C
   if ( PMMG_Set_meshSize(parmesh,nVertices,nTetrahedra,nPrisms,nTriangles,
-                            nQuadrilaterals,nEdges) != 
+                            nQuadrilaterals,nEdges) != 1 ) {
     MPI_Finalize();
     exit(EXIT_FAILURE);
-  
+  }
 ```
 > :warning: Please note that only simplicial meshes are supported at the moment (i.e. zero prisms and quadrilaterals).
 
@@ -148,7 +150,7 @@ Mesh entities can then be passed either one-by-one or by arrays:
     }
   }
 ```
-> :warning: Mesh entity numbering starts from 1.
+> :warning: As in Mmg, mesh entities numbering starts from 1.
 
 The same procedure is followed to setup the metrics:
 ```C
@@ -176,7 +178,7 @@ The same procedure is followed to setup the metrics:
   }
 ```
 
-The major difference with the **Mmg** library is the definition of the parallel communicators. First, the node *or* face communicator mode must be choosen, as only one of them can be set:
+The major difference with the Mmg library is the definition of the parallel communicators. First, the node *or* face communicator mode must be choosen, as only one of them can be used:
 ```C
   /* Set API mode */
   if( !PMMG_Set_iparameter( parmesh, PMMG_IPARAM_APImode, API_mode ) ) {
@@ -185,7 +187,7 @@ The major difference with the **Mmg** library is the definition of the parallel 
   };
 ```
 
-As for the mesh, the size of the communicators and the entities on them are set. One communicator is needed for each pair of interacting processes (i.e. in the node API mode, multiple processes connected through one node communicate pairwise among all of them). For each communicator, the *color* of the neighbouring process (i.e. its MPI rank) needs to be passed, and a global label is passed for each entity in the communicators to make them recognizable on the two sides of the communicators in the case the entities are not passed in the same order on the two processes (last argument of the `PMMG_Set_ithFaceCommunicator_faces()` and `PMMG_Set_ithNodeCommunicator_nodes()` set to 1):
+As for the mesh, the size of the communicators and the entities on them need to be set. One communicator is needed for each pair of interacting processes (i.e. in the node API mode, multiple processes connected through one node communicate pairwise among all of them). For each communicator, the *color* of the neighbouring process (i.e. its MPI rank) needs to be passed, and a global label is passed for each entity in the communicators to make them recognizable on the two sides of the communicators in the case the entities are not passed in the same order on the two processes (last argument of the `PMMG_Set_ithFaceCommunicator_faces()` and `PMMG_Set_ithNodeCommunicator_nodes()` set to 1):
 ```C
   /* Select face or node interface API */
   switch( API_mode ) {
@@ -257,7 +259,7 @@ The actual library call in the distributed case is performed by the `PMMG_parmmg
 
 ### Step IV - Output parallel communicators
 
-At the end of the remeshing iterations, the entities on the parallel communicators will have changed do to parallel mesh redistribution. All node and face communicators entities can be recovered in arrays, in order for the user to be able to reconstruct its own parallel data structures:
+At the end of the remeshing iterations, the entities on the parallel communicators will have changed due to parallel mesh redistribution. All node and face communicators entities can be recovered in arrays, in order for the user to be able to reconstruct its own parallel data structures:
 ```C
     int next_node_comm,next_face_comm,*nitem_node_comm,*nitem_face_comm;
     int *color_node_out,*color_face_out;
@@ -299,7 +301,33 @@ At the end of the remeshing iterations, the entities on the parallel communicato
 ```
 
 ### Step V - Output mesh and finalization
-The output mesh can be recovered through `*_Get_*` functions analogous to the `*_Set_*` ones.
+The output mesh can be recovered either one-by-one or by arrays through `*_Get_*` functions analogous to the `*_Set_*` ones. Taking as example just the mesh tetrahedra:
+```C
+    if ( !opt ) {
+      /* By array */
+      if ( PMMG_Get_tetrahedra(parmesh,tetra,ref,required) != 1 ) {
+        fprintf(inm,"Unable to get mesh tetra\n");
+        ier = PMMG_STRONGFAILURE;
+      }
+      for ( k=0; k<nTetrahedra; k++ ) {
+        if ( required && required[k] )  nreq++;
+      }
+    }
+    else {
+      /* Tetra by tetra */
+      for ( k=0; k<nTetrahedra; k++ ) {
+        pos = 4*k;
+        if ( PMMG_Get_tetrahedron(parmesh,
+                                  &(tetra[pos  ]),&(tetra[pos+1]),
+                                  &(tetra[pos+2]),&(tetra[pos+3]),
+                                  &(ref[k]),&(required[k])) != 1 ) {
+          fprintf(inm,"Unable to get mesh tetra %d \n",k);
+          ier = PMMG_STRONGFAILURE;
+        }
+        if ( required && required[k] )  nreq++;
+      }
+    }
+```
 
 At the end of the procedure, the ParMmg data structures can be freed:
 ```C
