@@ -1,24 +1,26 @@
-This examples shows how to setup and run the ParMmg library on a manually defined distributed mesh.
+# Manually distributed library example
 
-First, a description of the test case and the partitioning is provided. The most important code blocks for the library coupling are then commented in detail.
+This examples shows how to setup and run the ParMmg library on a manually defined distributed mesh ([source file](https://github.com/MmgTools/ParMmg/tree/master/libexamples/adaptation_example0/parallel_IO/manual_IO/main.c)).
+
+First, a [description](#description) of the test case and the partitioning is provided. The essential [code blocks](#code-snippets) for the library coupling are then commented.
 
 ## Description
 
 In this example we want to setup and run the ParMmg library on a mesh of the unit cube shown below.
 
 <p align="center">
-  <img src="/Users/lcirrott/Programming/ParMMG_GitLab/ParMmg.wiki/cube.png" width="550">
+  <img src="https://github.com/MmgTools/ParMmg.wiki/tikz/cube.png" width="550">
 </p>
 
 The figure above shows the global mesh of the unit cube and the list of boundary triangles, with a label and the list of nodes for each triangle. This mesh is not stored on any of the parallel processes, but it is visualized here as a reference model.
 
 For a easier graphical interpretation of the library setup, a partitioning of this mesh is manually defined for the case of two and four processes.
 
-![Cube partitioned 2](/Users/lcirrott/Programming/ParMMG_GitLab/ParMmg.wiki/cube_part2.png)
+![Cube partitioned 2](https://github.com/MmgTools/ParMmg.wiki/tikz/cube_part2.png)
 
 The figure above shows the mesh partitioning on two processes. Local labels are visualized together with their corresponding global labels in the reference model (black, in brackets). Note that on each process two new boundary triangles appear, that were not present in the global mesh. These are parallel interface triangles between processes 0 and 1, and the global labels 21 and 22 are arbitrarily assigned to make them recognizable (the brackets color correspond to the process they are shared with).
 
-![Cube partitioned 4](/Users/lcirrott/Programming/ParMMG_GitLab/ParMmg.wiki/cube_part4.png)
+![Cube partitioned 4](https://github.com/MmgTools/ParMmg.wiki/tikz/cube_part4.png)
 
 The figure above shows the mesh partitioning on four processes. Many more triangles arise from the parallel interfaces among pairs of processes, and we arbitrarily give them the global labels from 23 to 28 (note that the triangles that we previously labeled as 21 and 22 are no longer present neither as boundary nor as parallel triangles on any process).
 
@@ -35,7 +37,7 @@ The library usage starts with the inclusion of ParMmg datatypes and parameters:
 ```C
 #include "libparmmg.h"
 ```
-This file is normally present in the **include/parmmg** directory directly in the **build** directory or in  your installation path, and also contains the documentation of the available library functions and parameters.
+This file is normally present in the **include/parmmg** directory directly in the **build** directory or in your installation path (automatically copied from [here](https://github.com/MmgTools/ParMmg/tree/master/src/libparmmg.h) when building), and contains all the available library functions and parameters together with their documentation.
 
 A pointer to the ParMmg data structures needs then to be declared:
 ```C
@@ -64,10 +66,10 @@ The notion of a parallel distributed mesh is provided by the additional definiti
 First, the size of the mesh needs to be set:
 ```C
   if ( PMMG_Set_meshSize(parmesh,nVertices,nTetrahedra,nPrisms,nTriangles,
-                            nQuadrilaterals,nEdges) != 1 ) {
+                            nQuadrilaterals,nEdges) != 
     MPI_Finalize();
     exit(EXIT_FAILURE);
-  }
+  
 ```
 > :warning: Please note that only simplicial meshes are supported at the moment (i.e. zero prisms and quadrilaterals).
 
@@ -306,3 +308,5 @@ At the end of the procedure, the ParMmg data structures can be freed:
                 PMMG_ARG_end);
 ```
 
+---
+### [Back to distributed library examples](https://github.com/MmgTools/ParMmg/wiki/Parmmg-distributed-library-examples)
