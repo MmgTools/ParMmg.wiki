@@ -1,6 +1,12 @@
 # Build ParMmg
 
-To build ParMmg, see the project [Readme](https://github.com/MmgTools/ParMmg)
+To build ParMmg, see the project [Readme](https://github.com/MmgTools/ParMmg).
+
+Each up-to-date ParMmg release is compatible with the corresponding last Mmg release.
+
+Also, we are doing our best efforts to keep the `develop` branch of ParMmg compatible with the current Mmg `develop` branch. Compatibility is handled automatically when Mmg is downloaded by ParMmg, but should be checked when using a manually installed version.
+
+When using `feature` branches, it is possible that compatibility is provided only with certain Mmg commits containing specific developments. The Mmg commit used by ParMmg can be checked for each branch in the in CMakelist.txt (for example, for develop https://github.com/MmgTools/ParMmg/blob/c1d36678e32fb66ea6abb3ee62031193dcefb3a9/CMakeLists.txt#L256).
 
 # Available options
 For now, ParMmg allows to perform parallel mesh adaptation inside the volume mesh (no surface modifications) starting from a centralized mesh. 
