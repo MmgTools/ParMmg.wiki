@@ -187,7 +187,11 @@ The major difference with the Mmg library is the definition of the parallel comm
   };
 ```
 
-As for the mesh, the size of the communicators and the entities on them need to be set. One communicator is needed for each pair of interacting processes (i.e. in the node API mode, multiple processes connected through one node communicate pairwise among all of them). For each communicator, the *color* of the neighbouring process (i.e. its MPI rank) needs to be passed, and a global label is passed for each entity in the communicators to make them recognizable on the two sides of the communicators in the case the entities are not passed in the same order on the two processes (last argument of the `PMMG_Set_ithFaceCommunicator_faces()` and `PMMG_Set_ithNodeCommunicator_nodes()` set to 1):
+As for the mesh, the size of the communicators and the entities on them need to be set. One communicator is needed for each pair of interacting processes (i.e. in the node API mode, multiple processes connected through one node communicate pairwise among all of them).
+
+> :warning:  For each communicator, the *color* of the neighbouring process (i.e. its MPI rank) needs to be passed, and a global label is passed for each entity in the communicators to make them recognizable on the two sides of the communicators in the case the entities are not passed in the same order on the two processes (last argument of the `PMMG_Set_ithFaceCommunicator_faces()` and `PMMG_Set_ithNodeCommunicator_nodes()` set to 1). If entities are listed in the same order on the two sides of the interface, ParMmg avoids additional computations to reorder them (in this case global labels for faces are ignored, while they are still needed for nodes).
+
+Back to the example:
 ```C
   /* Select face or node interface API */
   switch( API_mode ) {
