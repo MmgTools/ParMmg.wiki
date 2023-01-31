@@ -11,21 +11,23 @@ ParMmg 's main data structure is PMMG_ParMesh. For each processor there is one P
     *  2 arrays (**node2int_node_comm_index1** and **node2int_node_comm_index2**) allowing to recover the position of the nodes at group interface in the internal communicator.
 
 The following image visualizes the PMMG_ParMesh struct:
-![ParMesh_communication](/uploads/5fabc1306cd54d5344707bdb3b9e3299/ParMesh_communication.png)
+
+
+![ParMesh_communication](https://user-images.githubusercontent.com/11232703/215708815-369cc095-73e2-41bc-8e84-d53600f2a517.png)
 
 ## Outline of the algorithm to initialize the data structures
 
 We start with a sequential mesh (for the sake of simplicity we only consider the node numbering shown)
-![InitialMesh_on1proc](/uploads/ddec9fe0987be3062ae36cb9e61a17fe/InitialMesh_on1proc.png)
-
 
 This is distributed to the processors as shown in the following picture
-![MeshDistrib1](/uploads/5a9f456ae4d2ecd0f0b1266c722bf0c9/MeshDistrib1.png)
+![MeshDistrib1](https://user-images.githubusercontent.com/11232703/215709149-53115322-aaca-48cd-89b9-575ebd5ec2cf.png)
 
 So far, each processor has 1 parmesh with one group, ie 1 mesh per processor.
 
-The next step is to further subdivide each processors' group into subgroups of smaller size, if required. We want to have subgroups of roughly SUB_GROUP_MAX_SIZE or REMESHER_TARGET_MESH_SIZE which is the maximum size that is appropriate for the remesher. SOME MORE INFO PERHAPS HERE? 
-![GroupDistrib1](/uploads/5513a3eed460a55d984bc7a3cd8049d0/GroupDistrib1.png)
+The next step is to further subdivide each processors' group into subgroups of smaller size, if required. We want to have subgroups of roughly SUB_GROUP_MAX_SIZE or REMESHER_TARGET_MESH_SIZE which is the maximum size that is appropriate for the remesher. SOME MORE INFO PERHAPS
+ HERE? 
+
+![GroupDistrib1](https://user-images.githubusercontent.com/11232703/215709376-d81b0da3-98ad-4fa3-968b-d6b206066403.png)
 
 In our example:
 * proc 0's group does not need to be subdivided into (sub)groups
@@ -34,7 +36,8 @@ In our example:
 * proc 3's group should be subdivided into 3 groups ((sub)group 0, 1, 2)
 
 Each group's mesh's node numbering starts from 1:
- ![groups](/uploads/92236de3c0a9c10c6c1772047908d9e3/groups.png)
+
+![groups](https://user-images.githubusercontent.com/11232703/215709518-3fcb5c03-e4db-47fd-947d-62cbfd73e53f.png)
 
 ## Algorithm to initialize the data structures
 Describing how the data structures are initialized is easier done using the example above:
