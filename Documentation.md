@@ -8,6 +8,13 @@ Also, we are doing our best efforts to keep the `develop` branch of ParMmg compa
 
 When using `feature` branches, it is possible that compatibility is provided only with certain Mmg commits containing specific developments. The Mmg commit used by ParMmg can be checked for each branch in the in CMakelist.txt (for example, for develop https://github.com/MmgTools/ParMmg/blob/c1d36678e32fb66ea6abb3ee62031193dcefb3a9/CMakeLists.txt#L256).
 
+## Enable VTK I/O
+VTK I/Os are available within ParMmg if VTK is installed with MPI capacities (`.p<vtu>` output file format, `vtkMPIController.h` header file is needed). These capacities are not enabled for most of the VTK distributions available through packages (`apt`, `homebrew`...), so it is needed to build VTK from sources.
+For VTK-9.2.5, it is needed to enable the `VTK_GROUP_ENABLE_MPI` and `VTK_USE_MPI` CMake's flags at configuration step:
+```
+cmake -DVTK_GROUP_ENABLE_MPI=YES -DVTK_USE_MPI=ON
+```  
+
 # Available options
 For now, ParMmg allows to perform parallel mesh adaptation inside the volume mesh (no surface modifications) starting from a centralized mesh. 
 
